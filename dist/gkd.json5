@@ -1,7 +1,7 @@
 {
   "id": 10001,
   "name": "ljf 的 GKD 订阅",
-  "version": 31,
+  "version": 32,
   "author": "ljf97",
   "updateUrl": "https://raw.githubusercontent.com/ljf97/gkd-subscription/main/dist/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/ljf97/gkd-subscription/main/dist/version.json5",
@@ -10352,6 +10352,7 @@
           "rules": [
             {
               "key": 0,
+              "name": "商家接单",
               "activityIds": "com.sankuai.waimai.platform.machpro.container.WMMPActivity",
               "matches": "@[text=\"完成\"] -n ViewGroup >(1,7) [text=\"商家已接单\" || text=\"等待商家接单\"]",
               "snapshotUrls": [
@@ -10361,13 +10362,15 @@
             },
             {
               "key": 1,
+              "name": "支付完成",
               "action": "clickCenter",
               "activityIds": "com.meituan.android.hybridcashier.HybridCashierActivity",
-              "matches": "[text=\"支付成功\"] >(5,7) @[visibleToUser=true][text=\"完成\"] <<n [vid=\"mil_container\"]",
+              "matches": "@Button[text=\"完成\"][clickable=true] < View[index=parent.childCount.minus(1)] <n View <<(4-n) View - TextView < View <<(3-n) WebView[text=\"支付成功\"][visibleToUser=true] <<2 [vid=\"mil_container\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/14392284",
                 "https://i.gkd.li/i/26628762"
-              ]
+              ],
+              "exampleUrls": "https://e.gkd.li/9acdeb13-14f3-4cc3-b083-4fa68ed4daac"
             }
           ]
         },
